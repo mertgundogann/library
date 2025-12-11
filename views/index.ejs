@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="entry">
+        <h1>Mert Gündoğan</h1>
+        <h2>Books I’ve read 
+<p>
+  Tiny summary but detailed notes for each. <br>
+  Use the ISBN number to find it from your local library or anywhere else. <br>
+  This page will constantly update as I read more, <br>
+  so bookmark it if you want to check back in a few months.
+</p>
+<button><a href="/addbook" style="text-decoration: none; color: black; background-color: white;">Add new book</a></button>
+<hr>
+        </h2>
+        </div>
+        <div class="main">
+            <%   books.forEach(book=>{%>
+                 <div class="book-info">
+                <div class="book-img">
+                    <img src="<%= book.cover_url %>" alt="">
+                </div>
+                <div class="book-details">
+                <div class="book-title"><h2><%= book.title %></h2></div>
+                <div class="book-text"><%= book.notes %></div>
+                <div class="book-rating"><%= book.rating %></div>
+                <div class="book-date"><%= book.read_date %></div>
+                <div class="book-author"><%= book.author %></div>
+                </div>
+            </div>
+            <%}) %>
+           
+        </div>
+    </div>
+</body>
+</html>
