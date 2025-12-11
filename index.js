@@ -51,6 +51,31 @@ app.get('/',async (req,res)=>{
 })
 
 
+//post
+
+app.post('/add',async (req,res)=>{
+  
+const {title,note,rating,date,author} = req.body;
+if (!title || title.trim() === '') {
+    return res.send("Title cannot be empty!");
+}
+try{
+    await db.query("INSERT INTO books(title,notes,rating,read_date,author) VALUES($1,$2,$3,$4,$5)",[title,note,rating,date,author])
+    
+    res.redirect('/');
+}
+catch(err){
+    if(!title){
+        res.send('Please text the title.')
+    }
+}
+})
+
+app.get('/addbook', (req, res) => {
+    res.render('partials/addbook');  // .ejs yazmana gerek yok
+});
+
+
 //render
 app.listen(port,()=>{
     console.log(`${port} is on.`)
