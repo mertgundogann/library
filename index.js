@@ -72,9 +72,22 @@ catch(err){
 })
 
 app.get('/addbook', (req, res) => {
-    res.render('partials/addbook');  // .ejs yazmana gerek yok
+    res.render('partials/addbook');  
 });
 
+
+//delete book
+
+app.post('/delete/:id',async (req,res)=>{
+const {id} = req.params;
+try{
+    await db.query('DELETE FROM books WHERE id = $1',[id])
+    res.redirect('/');
+}
+catch(err){
+    console.log('cannot delete')
+}
+})
 
 //render
 app.listen(port,()=>{

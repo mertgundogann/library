@@ -36,6 +36,9 @@
                 <div class="book-rating"><%= book.rating %></div>
                 <div class="book-date"><%= book.read_date %></div>
                 <div class="book-author"><%= book.author %></div>
+                <form action="/delete/<%= book.id %>" method="POST">
+                    <button type="submit">Delete book</button>
+                </form>
                 </div>
             </div>
             <%}) %>
