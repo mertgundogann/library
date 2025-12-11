@@ -20,6 +20,7 @@
   This page will constantly update as I read more, <br>
   so bookmark it if you want to check back in a few months.
 </p>
+<p>If you enter the book title as is <a href="https://openlibrary.org/" style="color: aqua;">open library</a>, the image will be automatically added to the page.</p>
 <button><a href="/addbook" style="text-decoration: none; color: black; background-color: white;">Add new book</a></button>
 <hr>
         </h2>
@@ -28,21 +29,26 @@
             <%   books.forEach(book=>{%>
                  <div class="book-info">
                 <div class="book-img">
-                    <img src="<%= book.cover_url %>" alt="">
+                    <% if (book.cover_url) { %>
+                     <img src="<%= book.cover_url %>" alt="">
+                    <% } else{ %>
+                        <p>There is no image.</p>
+                      <%  } %>
                 </div>
                 <div class="book-details">
                 <div class="book-title"><h2><%= book.title %></h2></div>
                 <div class="book-text"><%= book.notes %></div>
-                <div class="book-rating"><%= book.rating %></div>
-                <div class="book-date"><%= book.read_date %></div>
-                <div class="book-author"><%= book.author %></div>
+                <div class="book-rating">Rating : <%= book.rating %></div>
+                <div class="book-date">Read date : <%= book.read_date %></div>
+                <div class="book-author">Author : <span style="color:yellow;font-weight: bold;"><%= book.author %></span></div>
                 <form action="/delete/<%= book.id %>" method="POST">
-                    <button type="submit">Delete book</button>
+                    <button type="submit" style="margin-top: 1rem">Delete book</button>
                 </form>
+                <hr>
                 </div>
             </div>
             <%}) %>
-           
+           <hr>
         </div>
     </div>
 </body>

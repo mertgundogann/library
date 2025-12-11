@@ -13,25 +13,48 @@ body{
     line-height: 2rem;
     
 }
+
+.main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+}
 .book-info {
     display: flex;
-    gap: 20px;
+    align-items: center;    
+    gap: 1rem;
+    width: 80%;               
+    max-width: 1000px;         
+    max-height: 20rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(1,1,1,1.2);
     padding: 15px;
     
-    margin-bottom: 15px;
-    justify-content: center;
 }
 .book-details{
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 1rem;
+    
+}
+.form{
+    display: flex;
+    flex-direction: column;
+}
+.book-img img {
+    width: 150px;
+    height: auto;
+    flex-shrink: 0;
 }
 .form-area{
-    display:flex;
+    display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
     justify-content: center;
+    align-items: center;
     height: 90vh;
+    padding-bottom: 1rem;
+    gap: 1rem;
 }

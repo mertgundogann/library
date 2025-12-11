@@ -28,11 +28,7 @@ async function getIsbn(bookName){
     const docs = res.data.docs;
     if (!docs || docs.length === 0) return null;
     
-    return docs[0].isbn;
-}
-
-async function getImage(){
-    const image = await axios.get('https://covers.openlibrary.org/b/isbn/$value-l.jpg')
+    return docs[0].isbn[0];
 }
 
 app.get('/',async (req,res)=>{
@@ -55,19 +51,21 @@ app.get('/',async (req,res)=>{
 
 app.post('/add',async (req,res)=>{
   
-const {title,note,rating,date,author} = req.body;
+let {title,note,rating,date,author} = req.body;
+if(!date) date = null;
 if (!title || title.trim() === '') {
     return res.send("Title cannot be empty!");
 }
+
+const isbn = await getIsbn(title);
+const cover_url = isbn ? `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg` : null;
 try{
-    await db.query("INSERT INTO books(title,notes,rating,read_date,author) VALUES($1,$2,$3,$4,$5)",[title,note,rating,date,author])
+    await db.query("INSERT INTO books(title,notes,rating,read_date,author,isbn,cover_url) VALUES($1,$2,$3,$4,$5,$6,$7)",[title,note,rating,date,author,isbn,cover_url])
     
     res.redirect('/');
 }
 catch(err){
-    if(!title){
-        res.send('Please text the title.')
-    }
+   console.log(err)
 }
 })
 
